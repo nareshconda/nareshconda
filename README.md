@@ -71,4 +71,4 @@ Outside work I build **LLM agents that do real operations work**: they query dat
 
 ---
 
-<p align="center"><i>Feel free to open an issue on any repo, or email me.</i></p>
+<p align="center"><i>Feel free to open an issue on any repo, or email me at mail@nareshconda.com.</i></p>
