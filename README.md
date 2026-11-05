@@ -1,5 +1,6 @@
 <h1 align="center">Hi, I'm Naresh 👋</h1>
-<h3 align="center">Network Automation & Cloud Engineer · NetDevOps · AI for Network Operations</h3>
+<h3 align="center">Smart Meter Cloud Engineer @ Virgin Media O2</h3>
+<p align="center"><b>Network operations · Automation · DevOps · AI for operations</b></p>
 
 <p align="center">
   <a href="mailto:nareshconda1997@gmail.com"><img src="https://img.shields.io/badge/Email-nareshconda1997%40gmail.com-D14836?style=flat&logo=gmail&logoColor=white" alt="Email"></a>
@@ -18,6 +19,29 @@ Outside work I build **LLM agents that do real operations work**: they query dat
 - 🤖 **Building:** local-first AI agents with tool calling, model failover and safety rails
 - 🌱 **Learning:** BGP and network automation at scale (Containerlab, Nornir, NAPALM)
 - 🤝 **Open to:** Network Automation, NetDevOps and AI-for-network-ops roles
+
+## 💼 What I do at work
+
+As a **Smart Meter Cloud Engineer at Virgin Media O2**, I support the network that carries smart meter traffic. It spans on-prem infrastructure and Microsoft Azure.
+
+- **Incident response:** I monitor, troubleshoot and restore incidents across on-prem and cloud. I diagnose faults and escalate to vendors and third parties with evidence and analysis.
+- **Operations support:** I support L1 operations and contribute to L2/L3 investigations for complex, high-impact issues.
+- **Change and maintenance:** I support planned maintenance, test and validate changes, and confirm services are healthy after each change.
+- **Data and reporting:** I write PostgreSQL queries and reports for incident investigation, trend analysis and performance monitoring.
+- **Automation programme:** I gather requirements from the operations teams, analyse their manual processes, and build proofs of concept for the smart metering automation programme.
+- **BAU automation:** I write Python and Bash scripts that take repetitive L1 checks and L2 processes off the team's plate and cut manual errors.
+
+## ⚙️ DevOps & automation
+
+| Area | What I've done | Where |
+|---|---|---|
+| **Operational automation** | Scripted BAU checks and L2 processes. I design automation around API integration, data validation, rules-based workflows, and monitoring and alerting with human approval for exceptions. | Virgin Media O2 |
+| **CI/CD & Git workflow** | GitHub Actions CI running test suites on push. Protected branches with rulesets and CODEOWNERS. Contributions to upstream projects through forks and PRs. | [wayland-pc-agent](https://github.com/nareshconda/wayland-pc-agent), [jarvis](https://github.com/nareshconda/jarvis), Ollama, kdotool |
+| **Containers & orchestration** | Containerised Java services with Docker and supported Kubernetes deployments, including pod troubleshooting. I run k3s at home with example manifests in the repo. | BT, [jarvis](https://github.com/nareshconda/jarvis) |
+| **Linux & self-hosting** | systemd services, a multi-node GPU home lab (Linux PCs plus an Apple Silicon Mac), and Ollama tuned for GPU memory limits and KV-cache quantization. | Home lab |
+| **APIs & backend** | REST APIs and backend modules for a ticketing and automated issue-resolution platform, with JUnit test suites. Flask and HTTP APIs for AI agents. | BT, [jarvis](https://github.com/nareshconda/jarvis) |
+| **Observability & data** | Grafana and Prometheus monitoring, plus PostgreSQL and Azure Synapse reporting. | Virgin Media O2, [work-assistant-ai](https://github.com/nareshconda/work-assistant-ai) |
+| **Secure by default** | Token auth, LAN-only services, allow-listed commands, read-only database access, kill switches for agents, and no secrets in repos. | All projects |
 
 ## 🚀 Featured projects
 
