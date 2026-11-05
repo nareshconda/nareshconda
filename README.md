@@ -10,7 +10,7 @@
 
 ---
 
-I keep a **national smart meter network** running at Virgin Media O2, across on-prem infrastructure and Azure. I also lead the requirements and proof-of-concept work for its **operational automation programme**, which has catalogued 59 manual processes so far to be turned into API integrations, rules-based workflows and automated monitoring.
+I keep a **national smart meter network** running at Virgin Media O2, across on-prem infrastructure and Azure. I also lead the requirements and proof-of-concept work for its **operational automation programme**, which has catalogued multiple manual processes so far to be turned into API integrations, rules-based workflows and automated monitoring.
 
 Outside work I build **LLM agents that do real operations work**: they query databases, run scripts, and control desktops and smart-home devices, all on a self-hosted GPU home lab.
 
