@@ -15,8 +15,10 @@ I keep a **national smart meter network** running at Virgin Media O2, across on-
 
 Outside work I build **LLM agents that do real operations work**: they query databases, run scripts, and control desktops and smart-home devices, all on a self-hosted GPU home lab.
 
+> 🆕 **Just released: [jarvis-opencode](https://github.com/nareshconda/jarvis-opencode)**, an offline coding agent for the terminal that runs OpenCode on my own Ollama machines and edits 150k-token files using about 7k tokens of context.
+
 - 🛰️ **Now:** smart meter network operations, plus automation POCs for the operations teams
-- 🤖 **Building:** local-first AI agents with tool calling, model failover and safety rails
+- 🤖 **Building:** local-first AI agents with tool calling, model failover and safety rails, and offline coding agents that run entirely on my own GPUs
 - 🌱 **Learning:** BGP and network automation at scale (Containerlab, Nornir, NAPALM)
 - 🤝 **Open to:** Network Automation, NetDevOps and AI-for-network-ops roles
 
@@ -36,11 +38,12 @@ As a **Smart Meter Cloud Engineer at Virgin Media O2**, I support the network th
 | Area | What I've done | Where |
 |---|---|---|
 | **Operational automation** | Scripted BAU checks and L2 processes. I design automation around API integration, data validation, rules-based workflows, and monitoring and alerting with human approval for exceptions. | Virgin Media O2 |
-| **CI/CD & Git workflow** | GitHub Actions CI running test suites on push. Protected branches with rulesets and CODEOWNERS. Contributions to upstream projects through forks and PRs. | [wayland-pc-agent](https://github.com/nareshconda/wayland-pc-agent), [jarvis](https://github.com/nareshconda/jarvis), Ollama, kdotool |
+| **CI/CD & Git workflow** | GitHub Actions CI running test suites on push. Protected branches with rulesets and CODEOWNERS. Contributions to upstream projects through forks and PRs. | [wayland-pc-agent](https://github.com/nareshconda/wayland-pc-agent), [jarvis-opencode](https://github.com/nareshconda/jarvis-opencode), [jarvis](https://github.com/nareshconda/jarvis), Ollama, kdotool |
 | **Containers & orchestration** | Containerised Java services with Docker and supported Kubernetes deployments, including pod troubleshooting. I run k3s at home with example manifests in the repo. | BT, [jarvis](https://github.com/nareshconda/jarvis) |
-| **Linux & self-hosting** | systemd services, a multi-node GPU home lab (Linux PCs plus an Apple Silicon Mac), and Ollama tuned for GPU memory limits and KV-cache quantization. | Home lab |
+| **Linux & self-hosting** | systemd services, a multi-node GPU home lab (Linux PCs plus an Apple Silicon Mac), Ollama tuned for GPU memory limits and KV-cache quantization, and Wake-on-LAN/Home Assistant wake-up for GPU nodes on demand. | Home lab, [jarvis-opencode](https://github.com/nareshconda/jarvis-opencode) |
 | **APIs & backend** | REST APIs and backend modules for a ticketing and automated issue-resolution platform, with JUnit test suites. Flask and HTTP APIs for AI agents. | BT, [jarvis](https://github.com/nareshconda/jarvis) |
 | **Observability & data** | Grafana and Prometheus monitoring, plus PostgreSQL and Azure Synapse reporting. | Virgin Media O2, [work-assistant-ai](https://github.com/nareshconda/work-assistant-ai) |
+| **AI-assisted engineering** | I build and refactor my projects with AI coding agents (Claude Code and Google Antigravity), and built my own offline one on local models. I review every change, and keep it tested and running through CI. | All projects, [jarvis-opencode](https://github.com/nareshconda/jarvis-opencode) |
 | **Secure by default** | Token auth, LAN-only services, allow-listed commands, read-only database access, kill switches for agents, and no secrets in repos. | All projects |
 
 ## 🚀 Featured projects
@@ -48,6 +51,7 @@ As a **Smart Meter Cloud Engineer at Virgin Media O2**, I support the network th
 | Project | What it does | Stack |
 |---|---|---|
 | **[Jarvis](https://github.com/nareshconda/jarvis)** | A self-hosted, multi-device AI assistant. It routes work across local GPU nodes and cloud LLMs with an automatic fallback chain, and controls Home Assistant, k3s, Nextcloud and voice. It includes a vision agent that operates desktops, behind an auth guard and a kill switch. | Python · Flask · Ollama · k3s |
+| **[jarvis-opencode](https://github.com/nareshconda/jarvis-opencode)** | An offline coding agent for the terminal (MIT). It runs OpenCode on local Ollama models across three machines, fixes Ollama's context handling, proves each model can really call tools with an edit test, and wakes sleeping GPU nodes. It works on files far larger than the model's context, piece by piece. | Python · OpenCode · Ollama · CI |
 | **[work-assistant-ai](https://github.com/nareshconda/work-assistant-ai)** | An LLM operations assistant. It queries PostgreSQL and Azure Synapse (read-only by default) and runs approved scripts as tools, streaming the output live. | Python · WebSockets · SQL |
 | **[wayland-pc-agent](https://github.com/nareshconda/wayland-pc-agent)** | A token-protected HTTP API that lets AI agents control Linux/KDE Wayland desktops reliably, using a closed-loop uinput pointer, the AT-SPI accessibility tree and allow-listed commands. Has CI and tests. | Python · uinput · AT-SPI |
 | **[Ragifier-AI](https://github.com/nareshconda/Ragifier-AI)** | Chat with documents and get page-level citations. Retrieval combines BM25 keyword search with embeddings, over PDF, Office, HTML and code files. | Python · RAG · BM25 |
@@ -79,9 +83,12 @@ As a **Smart Meter Cloud Engineer at Virgin Media O2**, I support the network th
 ![Grafana](https://img.shields.io/badge/Grafana-F46800?style=flat&logo=grafana&logoColor=white)
 ![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=flat&logo=prometheus&logoColor=white)
 
-**AI**
+**AI & AI coding agents**
 
 ![Ollama](https://img.shields.io/badge/Ollama-000000?style=flat&logo=ollama&logoColor=white)
+![Claude Code](https://img.shields.io/badge/Claude%20Code-D97757?style=flat&logo=claude&logoColor=white)
+![Google Antigravity](https://img.shields.io/badge/Google%20Antigravity-4285F4?style=flat&logo=google&logoColor=white)
+![OpenCode](https://img.shields.io/badge/OpenCode-offline%20coding%20agent-111111?style=flat)
 ![LLM Agents](https://img.shields.io/badge/LLM%20Agents-tool%20calling-8A2BE2?style=flat)
 ![RAG](https://img.shields.io/badge/RAG-BM25%20%2B%20embeddings-8A2BE2?style=flat)
 
