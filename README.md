@@ -15,11 +15,13 @@ I keep a **national smart meter network** running at Virgin Media O2, across on-
 
 Outside work I build **LLM agents that do real operations work**: they query databases, run scripts, and control desktops and smart-home devices, all on a self-hosted GPU home lab.
 
-> 🆕 **Just released: [jarvis-opencode](https://github.com/nareshconda/jarvis-opencode)**, an offline coding agent for the terminal that runs OpenCode on my own Ollama machines and edits 150k-token files using about 7k tokens of context.
+> 🆕 **Just released:**
+> - **[secscan](https://github.com/nareshconda/secscan)**, a read-only security and CVE scanner for homelabs and servers. It audits local and SSH hosts, Docker and Kubernetes, and produces a PDF report with fix commands.
+> - **[jarvis-opencode](https://github.com/nareshconda/jarvis-opencode)**, an offline coding agent for the terminal that runs OpenCode on my own Ollama machines and edits 150k-token files using about 7k tokens of context.
 
 - 🛰️ **Now:** smart meter network operations, plus automation POCs for the operations teams
 - 🤖 **Building:** local-first AI agents with tool calling, model failover and safety rails, and offline coding agents that run entirely on my own GPUs
-- 🌱 **Learning:** BGP and network automation at scale (Containerlab, Nornir, NAPALM)
+- 🌱 **Learning:** BGP and network automation at scale (Containerlab, Nornir, NAPALM), and vulnerability management
 - 🤝 **Open to:** Network Automation, NetDevOps and AI-for-network-ops roles
 
 ## 💼 What I do at work
@@ -38,13 +40,14 @@ As a **Smart Meter Cloud Engineer at Virgin Media O2**, I support the network th
 | Area | What I've done | Where |
 |---|---|---|
 | **Operational automation** | Scripted BAU checks and L2 processes. I design automation around API integration, data validation, rules-based workflows, and monitoring and alerting with human approval for exceptions. | Virgin Media O2 |
-| **CI/CD & Git workflow** | GitHub Actions CI running test suites on push. Protected branches with rulesets and CODEOWNERS. Contributions to upstream projects through forks and PRs. | [wayland-pc-agent](https://github.com/nareshconda/wayland-pc-agent), [jarvis-opencode](https://github.com/nareshconda/jarvis-opencode), [jarvis](https://github.com/nareshconda/jarvis), Ollama, kdotool |
+| **CI/CD & Git workflow** | GitHub Actions CI running test suites on push. Protected branches with rulesets and CODEOWNERS. Contributions to upstream projects through forks and PRs. | [wayland-pc-agent](https://github.com/nareshconda/wayland-pc-agent), [secscan](https://github.com/nareshconda/secscan), [jarvis-opencode](https://github.com/nareshconda/jarvis-opencode), [jarvis](https://github.com/nareshconda/jarvis), Ollama, kdotool |
 | **Containers & orchestration** | Containerised Java services with Docker and supported Kubernetes deployments, including pod troubleshooting. At home I run a k3s cluster across several namespaces, plus Docker Compose stacks and a private image registry. | BT, [jarvis](https://github.com/nareshconda/jarvis), [Home lab](#-home-lab) |
 | **Linux & self-hosting** | systemd services, a multi-node GPU home lab (Linux PCs plus an Apple Silicon Mac), Ollama tuned for GPU memory limits and KV-cache quantization, and Wake-on-LAN/Home Assistant wake-up for GPU nodes on demand. | Home lab, [jarvis-opencode](https://github.com/nareshconda/jarvis-opencode) |
 | **APIs & backend** | REST APIs and backend modules for a ticketing and automated issue-resolution platform, with JUnit test suites. Flask and HTTP APIs for AI agents. | BT, [jarvis](https://github.com/nareshconda/jarvis) |
 | **Observability & data** | Grafana and Prometheus monitoring, plus PostgreSQL and Azure Synapse reporting. | Virgin Media O2, [work-assistant-ai](https://github.com/nareshconda/work-assistant-ai) |
 | **AI-assisted engineering** | I build and refactor my projects with AI coding agents (Claude Code and Google Antigravity), and built my own offline one on local models. I review every change, and keep it tested and running through CI. | All projects, [jarvis-opencode](https://github.com/nareshconda/jarvis-opencode) |
 | **Edge & identity** | Cloudflare Tunnel with no open inbound ports, Traefik and nginx as reverse proxies, Authentik single sign-on, Pi-hole DNS/DHCP and an MQTT broker. | [Home lab](#-home-lab) |
+| **Security auditing** | Read-only scanning of local and SSH hosts: OS and SSH hardening, firewalls, exposed ports and databases, risky Docker and Kubernetes settings, secret-file permissions, and live CVE lookups against OSV.dev, all turned into a PDF report with fix commands. | [secscan](https://github.com/nareshconda/secscan), [Home lab](#-home-lab) |
 | **Secure by default** | Token auth, LAN-only services, allow-listed commands, read-only database access, kill switches for agents, and no secrets in repos. | All projects |
 
 ## 🚀 Featured projects
@@ -53,6 +56,7 @@ As a **Smart Meter Cloud Engineer at Virgin Media O2**, I support the network th
 |---|---|---|
 | **[Jarvis](https://github.com/nareshconda/jarvis)** | A self-hosted, multi-device AI assistant. It routes work across local GPU nodes and cloud LLMs with an automatic fallback chain, and controls Home Assistant, k3s, Nextcloud and voice. It includes a vision agent that operates desktops, behind an auth guard and a kill switch. | Python · Flask · Ollama · k3s |
 | **[jarvis-opencode](https://github.com/nareshconda/jarvis-opencode)** | An offline coding agent for the terminal (MIT). It runs OpenCode on local Ollama models across three machines, fixes Ollama's context handling, proves each model can really call tools with an edit test, and wakes sleeping GPU nodes. It works on files far larger than the model's context, piece by piece. | Python · OpenCode · Ollama · CI |
+| **[secscan](https://github.com/nareshconda/secscan)** | A read-only security, configuration and CVE scanner for homelabs and servers (MIT). It audits the local machine or a whole fleet over SSH, with no agents installed. It covers six layers, from OS and SSH hardening through Docker and Kubernetes risks to live OSV.dev CVE lookups, and produces a colour-coded PDF report with fix commands. Passwords stay in memory and never touch disk. | Python · SSH · OSV.dev · ReportLab |
 | **[work-assistant-ai](https://github.com/nareshconda/work-assistant-ai)** | An LLM operations assistant. It queries PostgreSQL and Azure Synapse (read-only by default) and runs approved scripts as tools, streaming the output live. | Python · WebSockets · SQL |
 | **[wayland-pc-agent](https://github.com/nareshconda/wayland-pc-agent)** | A token-protected HTTP API that lets AI agents control Linux/KDE Wayland desktops reliably, using a closed-loop uinput pointer, the AT-SPI accessibility tree and allow-listed commands. Has CI and tests. | Python · uinput · AT-SPI |
 | **[Ragifier-AI](https://github.com/nareshconda/Ragifier-AI)** | Chat with documents and get page-level citations. Retrieval combines BM25 keyword search with embeddings, over PDF, Office, HTML and code files. | Python · RAG · BM25 |
@@ -72,7 +76,7 @@ Five machines and 20+ services, run like a small production estate: everything i
 
 - **Access:** public apps go through Cloudflare Tunnel, so the house network has no open inbound ports. Traefik routes them inside the cluster, and Authentik checks who you are before anything loads.
 - **Builds and deploys:** images are pushed to my own registry on the Pi and deployed to k3s with manifests.
-- **Monitoring:** Prometheus scrapes the nodes, and Grafana dashboards show CPU, memory, disk and NAS usage. I've recovered the cluster from disk-pressure evictions using these.
+- **Monitoring and security:** Prometheus scrapes the nodes, and Grafana dashboards show CPU, memory, disk and NAS usage. I've recovered the cluster from disk-pressure evictions using these. [secscan](https://github.com/nareshconda/secscan) audits every machine for misconfigurations and known CVEs.
 - **AI:** Jarvis spreads requests across the Mac and the GPU PCs, wakes sleeping machines when needed, and falls back to cloud models.
 
 ## 🔧 Open-source contributions
@@ -103,6 +107,7 @@ Five machines and 20+ services, run like a small production estate: everything i
 ![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat&logo=githubactions&logoColor=white)
 ![Java](https://img.shields.io/badge/Java-ED8B00?style=flat&logo=openjdk&logoColor=white)
 ![Rust](https://img.shields.io/badge/Rust-000000?style=flat&logo=rust&logoColor=white)
+![OSV.dev](https://img.shields.io/badge/OSV.dev-CVE%20scanning-4285F4?style=flat&logo=google&logoColor=white)
 
 **Cloud, data & observability**
 
