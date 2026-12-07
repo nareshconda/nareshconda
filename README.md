@@ -74,7 +74,7 @@ Five machines and 20+ services, run like a small production estate: everything i
 | **Raspberry Pi 5** | k3s control node and edge | k3s with namespaces for automation, cloud, monitoring and proxy apps · Traefik ingress · Cloudflare Tunnel · Authentik SSO (with PostgreSQL) and a k3s outpost · private Docker registry · Jarvis server · Home Assistant and Matter server · Prometheus, Grafana and node-exporter · Headlamp and Kubernetes Dashboard · a wake-on-demand proxy |
 | **Raspberry Pi Zero** | Network services | Pi-hole (DNS and DHCP) · Mosquitto MQTT broker · MQTT bridge for game-console automation · nginx |
 | **Mac mini (Apple Silicon)** | Storage, media and AI | Nextcloud (MariaDB and Redis) · Immich with machine learning (PostgreSQL with vector search) · Kokoro text-to-speech · browser-based Linux desktop · Ollama with a 27B model tuned to run fully on the GPU · launchd services for Jarvis voice |
-| **GPU PCs** (two, one on CachyOS Linux) | Local LLM nodes | Ollama with Qwen and Gemma models, from fast 9B models to a 35B mixture-of-experts, woken on demand through Home Assistant |
+| **GPU PCs** (4070ti and 2060s - CachyOS Linux) | Local LLM nodes | Ollama with Qwen and Gemma models, from fast 9B models to a 35B mixture-of-experts, woken on demand through Home Assistant |
 
 **How it fits together**
 
