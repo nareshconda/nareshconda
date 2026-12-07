@@ -65,6 +65,50 @@ As a **Smart Meter Cloud Engineer at Virgin Media O2**, I support the network th
 
 Five machines and 20+ services, run like a small production estate: everything in containers, published through a zero-trust tunnel with single sign-on in front, and monitored.
 
+```mermaid
+flowchart TB
+    U["🌐 Browsers & phone"]
+    ZT{{"🔐 Zero-trust tunnel + SSO<br/><i>no open inbound ports · identity checked first</i>"}}
+    CLOUD["☁️ Cloud AI APIs<br/><i>fallback / web only</i>"]
+
+    subgraph LAN["🏠 Home lab · private LAN"]
+        direction TB
+        subgraph PI5["🍓 Raspberry Pi 5 · control plane"]
+            direction TB
+            AI(["🧠 Jarvis AI orchestrator<br/><i>intent router + tool calling</i>"])
+            K8S["☸️ k3s cluster<br/>ingress · monitoring · identity · photos"]
+            HUB["🏡 Smart-home hub"]
+            STORE[("💾 8 TB storage · NFS + SMB")]
+        end
+        PIZ["🍓 Raspberry Pi Zero<br/>DNS · ad-block · MQTT"]
+        MAC["🖥️ Mac mini · Apple Silicon<br/>personal cloud · photos · voice · medium LLMs"]
+        GPU["⚡ GPU PCs ×2<br/>heavy local LLMs · woken on demand"]
+    end
+
+    U --> ZT --> AI
+    AI -->|"quick chat / voice"| MAC
+    AI -->|"heavy coding / reasoning"| GPU
+    AI -. "wake-on-LAN" .-> GPU
+    AI -->|"overflow"| CLOUD
+    AI <--> HUB
+    AI --- K8S
+    PIZ -. "device events" .-> HUB
+    STORE -. NFS .-> MAC
+    STORE -. NFS .-> GPU
+
+    classDef pi fill:#c0143c,stroke:#8a0f2c,color:#fff;
+    classDef mac fill:#2d2d2f,stroke:#000,color:#fff;
+    classDef gpu fill:#1f6feb,stroke:#0d4ba0,color:#fff;
+    classDef ai fill:#6e40c9,stroke:#4c2a8a,color:#fff;
+    classDef edge fill:#f38020,stroke:#b35e14,color:#fff;
+    classDef store fill:#0a7d4b,stroke:#065c37,color:#fff;
+    classDef ext fill:#e8eef7,stroke:#9fb4d4,color:#111;
+    class PIZ pi; class MAC mac; class GPU gpu; class AI ai;
+    class ZT edge; class STORE store; class U,CLOUD ext;
+    style LAN fill:#fbfbf4,stroke:#c9c98f;
+    style PI5 fill:#eef3ff,stroke:#9fb4d4;
+```
+
 | Machine | Role | Runs |
 |---|---|---|
 | **Raspberry Pi 5** | k3s control node and edge | k3s with namespaces for automation, cloud, monitoring and proxy apps · Traefik ingress · Cloudflare Tunnel · Authentik SSO (with PostgreSQL) and a k3s outpost · private Docker registry · Jarvis server · Home Assistant and Matter server · Prometheus, Grafana and node-exporter · Headlamp and Kubernetes Dashboard · a wake-on-demand proxy |
