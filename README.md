@@ -65,51 +65,9 @@ As a **Smart Meter Cloud Engineer at Virgin Media O2**, I support the network th
 
 Five machines and 20+ services, run like a small production estate: everything in containers, published through a zero-trust tunnel with single sign-on in front, and monitored.
 
-```mermaid
-%%{init: {"theme":"base","themeVariables":{"fontFamily":"Segoe UI, Helvetica, Arial, sans-serif","lineColor":"#888","clusterBorder":"#9fb4d4"}}}%%
-flowchart TB
-    U["🌐 Browsers & phone"]
-    ZT{{"🔐 Zero-trust tunnel + SSO<br/><i>no open inbound ports · identity checked first</i>"}}
-    CLOUD["☁️ Cloud AI APIs<br/><i>fallback / web only</i>"]
-
-    subgraph LAN["🏠 Home lab · private LAN"]
-        direction TB
-        subgraph PI5["🍓 Raspberry Pi 5 · control plane"]
-            direction TB
-            AI(["🧠 Jarvis AI orchestrator<br/><i>intent router + tool calling</i>"])
-            K8S["☸️ k3s cluster<br/>ingress · monitoring · identity · photos"]
-            HUB["🏡 Smart-home hub"]
-            STORE[("💾 8 TB storage · NFS + SMB")]
-        end
-        PIZ["🍓 Raspberry Pi Zero<br/>DNS · ad-block · MQTT"]
-        MAC["🖥️ Mac mini · Apple Silicon<br/>personal cloud · photos · voice · medium LLMs"]
-        GPU["⚡ GPU PCs ×2<br/>heavy local LLMs · woken on demand"]
-    end
-
-    U --> ZT --> AI
-    AI -->|"quick chat / voice"| MAC
-    AI -->|"heavy coding / reasoning"| GPU
-    AI -. "wake-on-LAN" .-> GPU
-    AI -->|"overflow"| CLOUD
-    AI <--> HUB
-    AI --- K8S
-    PIZ -. "device events" .-> HUB
-    STORE -. NFS .-> MAC
-    STORE -. NFS .-> GPU
-
-    classDef pi fill:#c0143c,stroke:#8a0f2c,color:#ffffff;
-    classDef mac fill:#2d2d2f,stroke:#000000,color:#ffffff;
-    classDef gpu fill:#1f6feb,stroke:#0d4ba0,color:#ffffff;
-    classDef ai fill:#6e40c9,stroke:#4c2a8a,color:#ffffff;
-    classDef edge fill:#f38020,stroke:#b35e14,color:#ffffff;
-    classDef store fill:#0a7d4b,stroke:#065c37,color:#ffffff;
-    classDef svc fill:#dfe7f5,stroke:#5c7bb0,color:#10151f;
-    classDef ext fill:#eceff4,stroke:#8a93a3,color:#10151f;
-    class PIZ pi; class MAC mac; class GPU gpu; class AI ai;
-    class ZT edge; class STORE store; class U,CLOUD ext; class K8S,HUB svc;
-    style LAN fill:#ffffff,stroke:#c9a227,color:#10151f;
-    style PI5 fill:#f4f7ff,stroke:#5c7bb0,color:#10151f;
-```
+<p align="center">
+  <img src="homelab-architecture.png" alt="Home lab architecture: browsers reach a zero-trust tunnel with SSO, then a Raspberry Pi 5 control plane running the Jarvis orchestrator, k3s and storage, with a Pi Zero, a Mac mini and two GPU PCs, and cloud AI APIs as fallback" width="100%">
+</p>
 
 | Machine | Role | Runs |
 |---|---|---|
