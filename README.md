@@ -3,7 +3,7 @@
 <p align="center"><b>Network operations · Automation · DevOps · AI for operations</b></p>
 
 <p align="center">
-  <a href="mailto:nareshconda1997@gmail.com"><img src="https://img.shields.io/badge/Email-nareshconda1997%40gmail.com-D14836?style=flat&logo=gmail&logoColor=white" alt="Email"></a>
+  <a href="mailto:mail@nareshconda.com"><img src="https://img.shields.io/badge/Email-mail%40nareshconda.com-D14836?style=flat" alt="Email"></a>
   <img src="https://img.shields.io/badge/Location-London%2C%20UK-0A66C2?style=flat&logo=googlemaps&logoColor=white" alt="London, UK">
   <img src="https://img.shields.io/badge/Cisco-CCNA-1BA0D7?style=flat&logo=cisco&logoColor=white" alt="CCNA">
   <img src="https://img.shields.io/badge/MSc-Network%20%26%20Information%20Security-5C2D91?style=flat" alt="MSc">
@@ -16,12 +16,13 @@ I keep a **national smart meter network** running at Virgin Media O2, across on-
 Outside work I build **LLM agents that do real operations work**: they query databases, run scripts, and control desktops and smart-home devices, all on a self-hosted GPU home lab. Lately I've given my assistant a **fully local memory** of everything I've discussed with AI tools, so it can recall past answers and decisions.
 
 > 🆕 **Just released:**
+> - **[Jarvis 11](https://github.com/nareshconda/jarvis)**, my self-hosted AI assistant, rebuilt so anyone can run it at home. It now has its own Android app (voice assistant, home screen and "Hey Jarvis" on the phone itself), a Linux desktop app with Windows and macOS in beta, and real-time voice you can interrupt.
 > - **[freefall-gui](https://github.com/nareshconda/freefall-gui)**, a floating desktop agent for KDE Plasma. Press Meta+Space, type a request, and a vision model on my own GPU moves the mouse, clicks and types to do it, asking first before risky steps. Built on the open-source [Freefall](https://github.com/walidboulanouar/freefall) engine.
 > - **[jarvis-brain](https://github.com/nareshconda/jarvis-brain)**, a fully local memory for a voice assistant. It imports chat history from 7 AI tools, makes it searchable (BM25 + embeddings), keeps an Obsidian wiki up to date with a local LLM, and shows it all as a live HUD that pulses with the assistant's voice.
 > - **[secscan](https://github.com/nareshconda/secscan)**, a read-only security and CVE scanner for homelabs and servers. It audits local and SSH hosts, Docker and Kubernetes, and produces a PDF report with fix commands.
 
 - 🛰️ **Now:** smart meter network operations, plus automation POCs for the operations teams
-- 🤖 **Building:** local-first AI agents with tool calling, model failover and safety rails, desktop and coding agents that run entirely on my own GPUs, and long-term memory for my assistant
+- 🤖 **Building:** local-first AI agents with tool calling, model failover and safety rails, real-time voice, Android and desktop apps for my assistant, and its long-term memory
 - 🌱 **Learning:** BGP and network automation at scale (Containerlab, Nornir, NAPALM), and vulnerability management
 - 🤝 **Open to:** Network Automation, NetDevOps and AI-for-network-ops roles
 
@@ -56,9 +57,9 @@ As a **Smart Meter Cloud Engineer at Virgin Media O2**, I support the network th
 
 | Project | What it does | Stack |
 |---|---|---|
-| **[Jarvis](https://github.com/nareshconda/jarvis)** | A self-hosted, multi-device AI assistant. It routes work across local GPU nodes and cloud LLMs with an automatic fallback chain, and controls Home Assistant, k3s, Nextcloud and voice. It includes a vision agent that operates desktops, behind an auth guard and a kill switch. | Python · Flask · Ollama · k3s |
+| **[Jarvis](https://github.com/nareshconda/jarvis)** | A self-hosted AI assistant platform for the whole home (MIT). A Flask server routes work across local GPU nodes and cloud LLMs, and connects Home Assistant, k3s, Nextcloud and Immich. It talks in real time with Whisper and Kokoro, and comes with a native Android app and a desktop app. Logins are hashed, guests are limited, every part has its own token, and it asks before it sends a message or switches a PC off. Tests and all four app builds run in GitHub Actions. | Python · Flask · FastAPI · Java (Android) · PySide6 · Ollama · k3s · CI |
 | **[jarvis-brain](https://github.com/nareshconda/jarvis-brain)** | A fully local memory for a voice assistant (MIT). It turns chats from Claude, ChatGPT, Gemini, Claude Code, OpenCode, Antigravity and Jarvis into one searchable archive (BM25 + embeddings), keeps an Obsidian wiki up to date with Hermes Agent on local models, and gives Jarvis "you asked this before" recall and drafts in my own style. A live HUD shows the memory and pulses with Jarvis's voice. | Python · SQLite · Ollama · SSE |
-| **[freefall-gui](https://github.com/nareshconda/freefall-gui)** | A floating desktop agent for KDE Plasma on Wayland (MIT), built on the open-source Freefall engine and my wayland-pc-agent. A small cursor sits next to yours, takes a typed request, and a local vision model carries it out with the real mouse and keyboard. Each model must pass a pointing test before it gets full control, risky steps need approval, and guards stop small models from going round in circles. | Python · GTK · KWin · Ollama · CI |
+| **[freefall-gui](https://github.com/nareshconda/freefall-gui)** | A floating desktop agent for KDE Plasma on Wayland (MIT), built on the open-source Freefall engine and my wayland-pc-agent. A small cursor sits next to yours, takes a typed request, and a local vision model carries it out with the real mouse and keyboard. Each model must pass a pointing test before it gets full control, risky steps need approval, guards stop small models from going round in circles, and a second look checks that every part of a request is really done. | Python · GTK · KWin · Ollama · CI |
 | **[jarvis-opencode](https://github.com/nareshconda/jarvis-opencode)** | An offline coding agent for the terminal (MIT). It runs OpenCode on local Ollama models across three machines, fixes Ollama's context handling, proves each model can really call tools with an edit test, and wakes sleeping GPU nodes. It works on files far larger than the model's context, piece by piece. | Python · OpenCode · Ollama · CI |
 | **[secscan](https://github.com/nareshconda/secscan)** | A read-only security, configuration and CVE scanner for homelabs and servers (MIT). It audits the local machine or a whole fleet over SSH, with no agents installed. It covers six layers, from OS and SSH hardening through Docker and Kubernetes risks to live OSV.dev CVE lookups, and produces a colour-coded PDF report with fix commands. Passwords stay in memory and never touch disk. | Python · SSH · OSV.dev · ReportLab |
 | **[work-assistant-ai](https://github.com/nareshconda/work-assistant-ai)** | An LLM operations assistant. It queries PostgreSQL and Azure Synapse (read-only by default) and runs approved scripts as tools, streaming the output live. | Python · WebSockets · SQL |
